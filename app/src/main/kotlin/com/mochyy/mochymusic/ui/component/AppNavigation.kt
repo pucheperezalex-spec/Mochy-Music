@@ -348,7 +348,7 @@ private fun TabIcons(
         Icon(
             painter = unlitIcon,
             contentDescription = stringResource(screen.titleId),
-            tint = Color.White,
+            tint = Color(0xFF8E8E93),
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {
@@ -359,7 +359,7 @@ private fun TabIcons(
         Icon(
             painter = litIcon,
             contentDescription = null,
-            tint = Color.White,
+            tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {

@@ -125,7 +125,12 @@ fun FrostedChromeGlass(
             }
         }
     }
-    val color = if (pureBlack) Color.Black else GlassChromeColor
+    // ios style: the nav bar is light frosted glass, the mini player keeps the dark chrome
+    val color = when {
+        pureBlack -> Color.Black
+        surface == ChromeSurface.NavBar -> Color(0xFFF2F2F7)
+        else -> GlassChromeColor
+    }
     // the grain only matters on the finer, high quality glass
     val grain = LocalBlurQuality.current == com.mochyy.mochymusic.constants.BlurQuality.HIGH
     Box(
