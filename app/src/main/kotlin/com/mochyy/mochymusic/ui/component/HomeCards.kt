@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,7 +89,7 @@ private val HomeRankStyleCache = headingTextStyle(
 )
 private val HomeRankStyle: TextStyle get() = HomeRankStyleCache.current()
 
-private val SectionLabelColor = Color.White.copy(alpha = 0.69f)
+private val SectionLabelColor: Color @Composable get() = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.69f)
 private val HomeRowShape by squarable { RoundedCornerShape(14.dp) }
 val HomeRowHeight = 54.dp
 
@@ -160,7 +161,7 @@ fun HomeSectionTitle(
                 Text(
                     text = label,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -185,7 +186,7 @@ private fun SectionChevron() {
     Icon(
         painter = painterResource(R.drawable.ic_chevron_right),
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.55f),
+        tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
         modifier = Modifier.size(18.dp),
     )
 }
@@ -248,7 +249,7 @@ fun HomeCoverCard(
         Text(
             text = title,
             style = HomeCardTitleStyle,
-            color = Color.White.copy(alpha = 0.92f),
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.92f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (circular) TextAlign.Center else TextAlign.Start,
@@ -260,7 +261,7 @@ fun HomeCoverCard(
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -432,7 +433,7 @@ fun HomeTrackRow(
             Text(
                 text = rank.toString(),
                 style = HomeRankStyle,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 modifier = Modifier.width(37.dp),
             )
@@ -461,13 +462,13 @@ fun HomeTrackRow(
                 text = title,
                 songId = songId,
                 style = HomeCardTitleStyle.copy(fontSize = 15.sp),
-                color = if (isActive) Color.White else Color.White.copy(alpha = 0.92f),
+                color = if (isActive) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.92f),
             )
             if (!subtitle.isNullOrEmpty()) {
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -488,12 +489,12 @@ fun HomeTrackRow(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(24.dp)
-                    .background(Color.White.copy(alpha = 0.14f), CircleShape),
+                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.14f), CircleShape),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.more_horiz),
                     contentDescription = stringResource(R.string.more_label),
-                    tint = Color.White.copy(alpha = 0.85f),
+                    tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.85f),
                     modifier = Modifier.size(17.dp),
                 )
             }
@@ -525,150 +526,4 @@ fun HomeSectionBones(modifier: Modifier = Modifier) {
                     Spacer(Modifier.height(8.dp))
                     Bone(width = size * 0.62f, height = 15.dp)
                     Spacer(Modifier.height(3.dp))
-                    Bone(width = size * 0.28f, height = 11.dp)
-                }
-            }
-        }
-    }
-}
-
-private val HopInCardBg = Color(0xFF1A1A1C)
-val HopInCardHeight = 60.dp
-
-// compact horizontal pill card used in the hop in 2x2 speed-dial grid at the top of home
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-fun HomeHopInCard(
-    title: String,
-    subtitle: String?,
-    thumbnailUrl: String?,
-    isActive: Boolean,
-    isPlaying: () -> Boolean,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    sharedElementKey: String? = null,
-    cover: (@Composable (Dp, Shape) -> Unit)? = null,
-) {
-    val haptics = LocalMochyHaptics.current
-    val radius = (HomeCardCornerRadius * 0.65f).coerceIn(0.dp, 18.dp)
-    val shape = RoundedCornerShape(radius)
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .height(HopInCardHeight)
-            .clip(shape)
-            .lookFill(LookTheme.cardFill(HopInCardBg), shape)
-            .combinedClickable(
-                onClick = {
-                    haptics.play(HapticCue.TAP)
-                    onClick()
-                },
-                onLongClick = {
-                    haptics.play(HapticCue.LONG_PRESS)
-                    onLongClick()
-                },
-            ),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(HopInCardHeight)
-                .homeSharedElement(sharedElementKey, coverUrl = thumbnailUrl)
-                .clip(shape)
-                .background(BoneColor),
-        ) {
-            if (cover != null) {
-                cover(HopInCardHeight, shape)
-            } else {
-                ItemThumbnail(
-                    thumbnailUrl = thumbnailUrl,
-                    isActive = isActive,
-                    isPlaying = isPlaying,
-                    shape = shape,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 11.dp),
-        ) {
-            Text(
-                text = title,
-                style = HomeCardTitleStyle.copy(fontSize = 13.5.sp, lineHeight = 16.sp),
-                color = Color.White.copy(alpha = 0.94f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (!subtitle.isNullOrEmpty()) {
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = subtitle,
-                    style = HomeCardSubtitleStyle.copy(fontSize = 11.sp, lineHeight = 13.sp),
-                    color = Color.White.copy(alpha = 0.5f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-// skeleton bones for the compact listen-now or hop-in top section while home loads
-@Composable
-fun HomeCompactTopBones(
-    isHopIn: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val radius = (HomeCardCornerRadius * 0.65f).coerceIn(0.dp, 18.dp)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = HomeContentInset),
-    ) {
-        Bone(width = 148.dp, height = 16.dp)
-        Spacer(Modifier.height(14.dp))
-        if (isHopIn) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                repeat(2) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        repeat(2) {
-                            Bone(
-                                width = 154.dp,
-                                height = HopInCardHeight,
-                                shape = RoundedCornerShape(radius),
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
-                }
-            }
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                repeat(3) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.height(HomeRowHeight),
-                    ) {
-                        Bone(
-                            width = HomeRowHeight,
-                            height = HomeRowHeight,
-                            shape = RoundedCornerShape(radius),
-                        )
-                        Spacer(Modifier.width(13.dp))
-                        Column {
-                            Bone(width = 140.dp, height = 14.dp)
-                            Spacer(Modifier.height(6.dp))
-                            Bone(width = 88.dp, height = 11.dp)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
+                    Bone(width = size * 0.28f, height = 11.dp
