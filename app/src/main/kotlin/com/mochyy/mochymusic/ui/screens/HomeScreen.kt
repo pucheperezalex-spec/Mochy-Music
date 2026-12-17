@@ -1340,7 +1340,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                val backgroundColor = Color.Black
+                val backgroundColor = MaterialTheme.colorScheme.background
                 CompositionLocalProvider(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
                 ) {
@@ -1894,6 +1894,7 @@ fun HomeScreen(
                     }
 
                     val progressiveBar = com.mochyy.mochymusic.ui.component.rememberProgressiveBlur()
+                    val barFadeColor = MaterialTheme.colorScheme.background
                     Box(
                         modifier = Modifier
                             .matchParentSize()
@@ -1901,13 +1902,13 @@ fun HomeScreen(
                                 // every stop is black, so the fade is built once and only its alpha follows the scroll
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        0f to Color.Black.copy(alpha = 0.9f),
-                                        0.3f to Color.Black.copy(alpha = 0.6f),
-                                        0.6f to Color.Black.copy(alpha = 0.3f),
+                                        0f to barFadeColor.copy(alpha = 0.9f),
+                                        0.3f to barFadeColor.copy(alpha = 0.6f),
+                                        0.6f to barFadeColor.copy(alpha = 0.3f),
                                         1f to Color.Transparent
                                     )
                                 } else {
-                                    androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                                    androidx.compose.ui.graphics.SolidColor(barFadeColor.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                                 }
                                 onDrawBehind {
                                     drawRect(brush = fade, alpha = heroScrollProgressProvider().coerceIn(0f, 1f))
