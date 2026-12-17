@@ -34,7 +34,7 @@ import com.mochyy.mochymusic.ui.component.FlickerTap
 val DefaultThemeColor = Color(0xFF8E8E8E)
 
 // mochy renders dark only, the light palette was never finished since large parts of the ui hardcode white text and dark glass so on a light mode phone the app looked broken rather than light, pinned here as one switch instead of being decided at every call site
-const val ForceDarkTheme = true
+const val ForceDarkTheme = false
 
 // hoisted base palettes keep color scheme reference stability across recompositions
 private val DarkBaseColorScheme = darkColorScheme(
