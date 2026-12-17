@@ -56,7 +56,7 @@ private val DarkBaseColorScheme = darkColorScheme(
 )
 
 private val LightBaseColorScheme = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFFFA2D48),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFE0E0E0),
     onPrimaryContainer = Color.Black,
